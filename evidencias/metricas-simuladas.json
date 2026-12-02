@@ -1,0 +1,68 @@
+{
+  "origem": "Dados fictícios para verificar cálculo e interpretação dos indicadores",
+  "sondagensPrevistas": 43200,
+  "sondagensBemSucedidas": 43020,
+  "falhasSondagem": 180,
+  "disponibilidadePct": 99.58333333333333,
+  "orcamentoMinutosRestantes": 36,
+  "sessoes": [
+    {
+      "tempoSegundos": 28,
+      "estado": "Concluiu",
+      "nota": 5
+    },
+    {
+      "tempoSegundos": 36,
+      "estado": "Concluiu",
+      "nota": 5
+    },
+    {
+      "tempoSegundos": 45,
+      "estado": "Concluiu",
+      "nota": 4
+    },
+    {
+      "tempoSegundos": 52,
+      "estado": "Concluiu",
+      "nota": 5
+    },
+    {
+      "tempoSegundos": 41,
+      "estado": "Concluiu",
+      "nota": 4
+    },
+    {
+      "tempoSegundos": 55,
+      "estado": "Concluiu",
+      "nota": 4
+    },
+    {
+      "tempoSegundos": 59,
+      "estado": "Concluiu",
+      "nota": 5
+    },
+    {
+      "tempoSegundos": 50,
+      "estado": "Concluiu",
+      "nota": 4
+    },
+    {
+      "tempoSegundos": 71,
+      "estado": "Concluiu",
+      "nota": 3
+    },
+    {
+      "tempoSegundos": null,
+      "estado": "Desistiu",
+      "nota": 2
+    }
+  ],
+  "tarefasNoPrazo": 8,
+  "satisfacaoPct": 80.0,
+  "horasCorrecao": [
+    6,
+    10
+  ],
+  "mttrHoras": 8.0,
+  "defeitosPorVersao": 2
+}

@@ -1,0 +1,87 @@
+{
+  "dataUtc": "2026-12-02T20:07:51.792Z",
+  "versao": "Edg/158.0.4370.45",
+  "tamanhos": [
+    {
+      "janela": 360,
+      "largura": 360,
+      "conteudo": 360,
+      "alturaBotao": 44,
+      "rotulos": true,
+      "altura": 800
+    },
+    {
+      "janela": 390,
+      "largura": 390,
+      "conteudo": 390,
+      "alturaBotao": 44,
+      "rotulos": true,
+      "altura": 844
+    },
+    {
+      "janela": 768,
+      "largura": 768,
+      "conteudo": 768,
+      "alturaBotao": 44,
+      "rotulos": true,
+      "altura": 1024
+    },
+    {
+      "janela": 1280,
+      "largura": 1265,
+      "conteudo": 1265,
+      "alturaBotao": 44,
+      "rotulos": true,
+      "altura": 900
+    }
+  ],
+  "auditoria": [
+    {
+      "evento": "pagamento_simulado",
+      "requestId": "bf9c3813-cf0f-4ee0-8e78-b60ef933d918",
+      "pedidoId": "6cdf405b-6094-4e39-b57e-4693a7d433cd",
+      "unidade": "OLI",
+      "canal": "APP",
+      "status": "PENDENTE_PAGAMENTO"
+    },
+    {
+      "evento": "pagamento_simulado",
+      "requestId": "679d2535-b92f-4137-a0e6-5b282e2c54dd",
+      "pedidoId": "6cdf405b-6094-4e39-b57e-4693a7d433cd",
+      "unidade": "OLI",
+      "canal": "APP",
+      "status": "CONFIRMADO"
+    }
+  ],
+  "verificacoes": {
+    "B01": "Quatro larguras sem rolagem horizontal; botão com pelo menos 44 CSS px; os campos de pedido têm rótulo.",
+    "B02": {
+      "mensagemPendente": "Pagamento pendente. Consulte novamente este mesmo pedido.",
+      "mensagemConfirmada": "Pedido confirmado para retirada.\n\nCódigo de retirada F51357CFC8B50233",
+      "compraSemOfertas": true,
+      "pedidoUnico": true
+    },
+    "B03": {
+      "caixaInicialDesmarcada": true,
+      "persistenciaAposRecarregar": true,
+      "revogacao": "Ofertas desativadas."
+    },
+    "B04": {
+      "canaisComUnidadeFixa": [
+        "TOTEM",
+        "BALCAO"
+      ],
+      "mensagemRetirada": "Pedido confirmado para retirada · Olinda."
+    },
+    "B05": {
+      "janela": "390 × 844 CSS px",
+      "acoes": [
+        "Selecionar Olinda",
+        "Selecionar bolo de macaxeira",
+        "Definir quantidade 2",
+        "Confirmar pedido"
+      ],
+      "confirmacaoDireta": "Pedido confirmado para retirada."
+    }
+  }
+}

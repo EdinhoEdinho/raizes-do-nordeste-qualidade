@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raízes do Nordeste | Pedidos e retirada</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="largura">
+      <div class="marca">Raízes do Nordeste</div>
+      <a href="#privacidade">Privacidade</a>
+    </div>
+  </header>
+
+  <main class="largura">
+    <h1>Pedido para retirada</h1>
+    <p class="nota">Demonstração com cardápio e pagamento fictícios.</p>
+
+    <label for="canal">Canal</label>
+    <select id="canal">
+      <option value="WEB">Site</option>
+      <option value="APP">Aplicativo</option>
+      <option value="TOTEM">Totem da loja</option>
+      <option value="BALCAO">Balcão</option>
+      <option value="PICKUP">Acompanhar retirada</option>
+    </select>
+    <p id="instrucao" class="nota"></p>
+
+    <form id="pedido" class="painel">
+      <div class="campos">
+        <div>
+          <label for="unidade">Unidade</label>
+          <select id="unidade">
+            <option value="REC">Recife Centro</option>
+            <option value="OLI">Olinda</option>
+          </select>
+        </div>
+        <div>
+          <label for="produto">Produto</label>
+          <select id="produto" required></select>
+        </div>
+        <div>
+          <label for="quantidade">Quantidade</label>
+          <input id="quantidade" type="number" min="1" max="5" value="1" required>
+        </div>
+        <div>
+          <label for="simulacao">Pagamento simulado</label>
+          <select id="simulacao">
+            <option value="APROVAR">Aprovar</option>
+            <option value="RECUSAR">Recusar</option>
+            <option value="TIMEOUT">Simular demora na confirmação</option>
+          </select>
+        </div>
+      </div>
+      <p id="estoque" class="nota" aria-live="polite"></p>
+      <button id="enviar" type="submit" disabled>Confirmar pedido</button>
+    </form>
+
+    <form id="retirada" class="painel" hidden>
+      <label for="codigo">Código de retirada</label>
+      <input id="codigo" maxlength="16" autocomplete="off" required>
+      <button type="submit">Consultar pedido</button>
+    </form>
+
+    <div id="resultado" class="resultado" role="status" aria-live="polite"></div>
+
+    <section id="privacidade" class="painel">
+      <h2>Preferências de privacidade</h2>
+      <p>Para simular seu pedido, usamos a unidade, o canal e os itens escolhidos. A demonstração não pede nome, e-mail ou dados de cartão.</p>
+      <p>Em uma loja real, somente quem autorizar receberá ofertas personalizadas. Você pode mudar sua escolha a qualquer momento. Aqui a preferência fica só neste navegador.</p>
+      <label class="opcao"><input type="checkbox" id="ofertas"> Aceito ofertas personalizadas</label>
+      <button class="secundario" id="revogar" type="button" disabled>Revogar autorização</button>
+      <div class="nota" id="preferencia" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

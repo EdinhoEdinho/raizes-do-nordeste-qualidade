@@ -1,0 +1,139 @@
+TAP version 13
+# Subtest: CT01 WEB confirma pedido e baixa estoque
+ok 1 - CT01 WEB confirma pedido e baixa estoque
+  ---
+  duration_ms: 88.6309
+  type: 'test'
+  ...
+# HTTP 201; CONFIRMADO; total em centavos 1250; estoque 3 para 2.
+# Subtest: CT02 APP compra dois itens de Olinda
+ok 2 - CT02 APP compra dois itens de Olinda
+  ---
+  duration_ms: 13.3453
+  type: 'test'
+  ...
+# HTTP 201; APP/OLI; total em centavos 2200; estoque Olinda 1, Recife 2.
+# Subtest: CT03 TOTEM confirma e emite código de retirada
+ok 3 - CT03 TOTEM confirma e emite código de retirada
+  ---
+  duration_ms: 5.1493
+  type: 'test'
+  ...
+# HTTP 201; canal TOTEM; código de 16 caracteres e evento registrado.
+# Subtest: CT04 BALCAO registra pedido e baixa o último bolo
+ok 4 - CT04 BALCAO registra pedido e baixa o último bolo
+  ---
+  duration_ms: 7.3168
+  type: 'test'
+  ...
+# HTTP 201; canal BALCAO; estoque de bolo em Recife 0.
+# Subtest: CT05 PICKUP consulta e confirma retirada na loja correta
+ok 5 - CT05 PICKUP consulta e confirma retirada na loja correta
+  ---
+  duration_ms: 12.5811
+  type: 'test'
+  ...
+# Consulta HTTP 200; CONFIRMADO para RETIRADO; um único evento de retirada.
+# Subtest: CT06 troca de unidade respeita a indisponibilidade local
+ok 6 - CT06 troca de unidade respeita a indisponibilidade local
+  ---
+  duration_ms: 7.4587
+  type: 'test'
+  ...
+# HTTP 409; Produto indisponível nesta unidade para a quantidade solicitada.; nenhum pagamento solicitado.
+# Subtest: CT07 quantidades inválidas retornam mensagem sem reservar item
+ok 7 - CT07 quantidades inválidas retornam mensagem sem reservar item
+  ---
+  duration_ms: 11.9235
+  type: 'test'
+  ...
+# HTTP 400 em 5 entradas inválidas; estoque permaneceu em 3.
+# Subtest: CT08 dois canais concorrem pela última unidade
+ok 8 - CT08 dois canais concorrem pela última unidade
+  ---
+  duration_ms: 7.6684
+  type: 'test'
+  ...
+# HTTP 201 e 409; Recife 0; Olinda 2; uma confirmação.
+# Subtest: CT09 recusa libera a reserva uma única vez
+ok 9 - CT09 recusa libera a reserva uma única vez
+  ---
+  duration_ms: 7.0951
+  type: 'test'
+  ...
+# HTTP 422 em ambos os envios; mesmo ID; estoque voltou a 3; um evento de recusa.
+# Subtest: CT10 demora e reenvio recuperam o mesmo pedido
+ok 10 - CT10 demora e reenvio recuperam o mesmo pedido
+  ---
+  duration_ms: 7.4035
+  type: 'test'
+  ...
+# HTTP 202, 200 e 200; mesmo ID; código estável; estoque 2; um evento pendente e um confirmado.
+# Subtest: CT11 chave reutilizada com outro pedido é rejeitada
+ok 11 - CT11 chave reutilizada com outro pedido é rejeitada
+  ---
+  duration_ms: 5.6581
+  type: 'test'
+  ...
+# HTTP 409; Esta chave já corresponde a outro pedido.; estoque da tapioca 2.
+# Subtest: CT12 impede retirada sem sessão ou por outra unidade
+ok 12 - CT12 impede retirada sem sessão ou por outra unidade
+  ---
+  duration_ms: 8.0337
+  type: 'test'
+  ...
+# HTTP 401 sem sessão e 403 com credencial de Olinda; estado CONFIRMADO preservado.
+# Subtest: CT13 código inexistente e retirada com pagamento pendente
+ok 13 - CT13 código inexistente e retirada com pagamento pendente
+  ---
+  duration_ms: 5.575
+  type: 'test'
+  ...
+# HTTP 404 para código inexistente e 409 para retirada antes da confirmação.
+# Subtest: CT14 valida formato, unidade e chave na fronteira da API
+ok 14 - CT14 valida formato, unidade e chave na fronteira da API
+  ---
+  duration_ms: 9.8669
+  type: 'test'
+  ...
+# HTTP 400/400/400/413/404; códigos específicos e nenhum efeito no pedido.
+# Subtest: CT15 correlaciona o resultado do pagamento sem expor dados extras
+ok 15 - CT15 correlaciona o resultado do pagamento sem expor dados extras
+  ---
+  duration_ms: 4.664
+  type: 'test'
+  ...
+# {"evento":"pagamento_simulado","requestId":"9b5a7ad2-556c-4ede-9bdb-e263fe4cbf01","pedidoId":"028ccbcd-ecd2-4508-83a2-61cb97e389c9","unidade":"REC","canal":"WEB","status":"CONFIRMADO"}
+# Subtest: CT16 totem e balcão também respeitam a loja vinculada na API
+ok 16 - CT16 totem e balcão também respeitam a loja vinculada na API
+  ---
+  duration_ms: 6.3371
+  type: 'test'
+  ...
+# HTTP 403 nos dois canais; estoque de Olinda preservado; nenhuma chamada ao gateway.
+# Subtest: UT01 compra isolada calcula total e atualiza apenas o estoque associado
+ok 17 - UT01 compra isolada calcula total e atualiza apenas o estoque associado
+  ---
+  duration_ms: 0.2374
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 447.311
+# start of coverage report
+# ----------------------------------------------------------------
+# file         | line % | branch % | funcs % | uncovered lines
+# ----------------------------------------------------------------
+# prototipo    |        |          |         |
+#  pedidos.mjs | 100.00 |    96.36 |  100.00 |
+#  server.mjs  |  90.00 |    89.29 |   87.50 | 50-54 83-84 98-100
+# ----------------------------------------------------------------
+# all files    |  95.67 |    93.98 |   94.74 |
+# ----------------------------------------------------------------
+# end of coverage report

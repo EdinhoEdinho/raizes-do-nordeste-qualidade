@@ -1,0 +1,51 @@
+{
+  "dataUtc": "2026-12-02T20:07:55.926Z",
+  "ambiente": "Windows 10.0.26200, Node v26.13.1, loopback",
+  "etapas": [
+    {
+      "nome": "v50",
+      "usuarios": 50,
+      "repeticoes": 10,
+      "total": 500,
+      "contagens": {
+        "200": 400,
+        "422": 100
+      },
+      "inesperadas": 0,
+      "mediaMs": 26.38,
+      "p95Ms": 51.35,
+      "maxMs": 61.2,
+      "reqPorSegundo": 1856.16
+    },
+    {
+      "nome": "v100",
+      "usuarios": 100,
+      "repeticoes": 10,
+      "total": 1000,
+      "contagens": {
+        "200": 800,
+        "422": 200
+      },
+      "inesperadas": 0,
+      "mediaMs": 33.7,
+      "p95Ms": 50.82,
+      "maxMs": 65.62,
+      "reqPorSegundo": 2891.85
+    },
+    {
+      "nome": "v200",
+      "usuarios": 200,
+      "repeticoes": 10,
+      "total": 2000,
+      "contagens": {
+        "200": 1600,
+        "422": 400
+      },
+      "inesperadas": 0,
+      "mediaMs": 52.8,
+      "p95Ms": 89.54,
+      "maxMs": 109.44,
+      "reqPorSegundo": 3722.56
+    }
+  ]
+}
